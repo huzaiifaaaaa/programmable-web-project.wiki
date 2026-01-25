@@ -131,8 +131,21 @@ The web client uses the Conversational AI Web API to:
 All conversational state, message history, and model selection are handled by the API server. The client focuses on presenting information.
 
 ### Automated AI Interaction Service:
+The API can also be consumed by automated services without direct user interaction. For example an AI service that programmatically uses the API to generate responses for predefined tasks. Such service can be used for following purposes:
 
+1. Automatically generating responses to predefined prompts.
+2. Testing and evaluating different AI models.
+3. Running scheduled or batch-based AI interactions
 
+The automated service uses the Web API to:
+
+1. Authenticate itself as a client.
+2. Create or access conversations programmatically.
+3. Submit messages to conversations and retrieve responses.
+4. Select or switch AI models for different tasks.
+5. Retrieve conversation data for further processing or analysis.
+
+This demonstrates that the API is not limited to interactive applications but can also support backend services and integrations.
 
 ## Related work
 <details>
