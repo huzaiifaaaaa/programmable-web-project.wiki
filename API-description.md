@@ -115,7 +115,11 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+The Conversational AI Web API will be designed to be consumed by multiple types of clients and services. This section describes one human facing client and one machine service that could use the API.
+
+### Web Based Application:
+
+### Automated AI Interaction Service:
 
 
 
