@@ -61,8 +61,7 @@ A really short version of an overview for the RESTful Web API could be:
 ---
 
 <div align="justify">
-This project focuses on designing a Conversational AI Web API (similar to ChatGPT) that provides an interface for managing AI driven chat conversations. The API encapsulates the core functionality required to authenticate users, manage conversations, store chat history, and associate conversations with different AI models.     
-
+This project focuses on designing a Conversational AI Web API (similar to ChatGPT) that provides an interface for managing AI driven chat conversations. The API encapsulates the core functionality required to authenticate users, manage conversations, store chat history, and associate conversations with different AI models.
 
 The API offers a structured way to interact with conversational AI systems through well defined web resources. Rather than exposing the internal logic of AI models or data storage mechanisms, the API acts as a controlled access layer that allows clients to initiate conversations, exchange messages, and retrieve previously generated content. The main responsibility of the API is to store and expose conversational data and to coordinate interactions with AI models. It does not aim to implement analytics or model training. Instead, it provides a stable and reusable service that other components in the system can rely on.
 
