@@ -1,10 +1,8 @@
 |**Programmable Web Project** <br/>   *Spring 2026*||
 |:--------------------------------------: |:----                      
 |**Project title** |     |                       
-|Author 1 name|          |                 
-|Author 2 name|          |                
-|Author 3 name|          |                   
-|Author 4 name|          |                               
+|Author 1 Muhammad Huzaifa|          |                 
+|Author 2 Syed Safiulah Shah|          |                                             
 |Evaluation mode |       |
 |API repo|               |
 |Client Repo|            |
