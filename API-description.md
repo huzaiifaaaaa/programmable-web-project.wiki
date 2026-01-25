@@ -155,8 +155,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Overview||| 
+|Concepts & Relations||| 
+|API Consumers||| 
+|Related Work||| 
+|Use of AI||| 
