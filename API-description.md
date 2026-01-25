@@ -118,6 +118,17 @@ Describe at least one client and one service that could use your Web API. You mu
 The Conversational AI Web API will be designed to be consumed by multiple types of clients and services. This section describes one human facing client and one machine service that could use the API.
 
 ### Web Based Application:
+Primary consumer of the API is a web based chat application that allows users to interact with an AI model through a interface. The purpose of this client is to provide an accessible and intuitive way for users to communicate with the model, manage their chat sessions, and view past conversations.
+
+The web client uses the Conversational AI Web API to:
+1. Authenticate users through signup and login.
+2. Retrieve the list of existing chat conversations.
+3. Fetch the content and history of a selected conversation.
+4. Send messages in a chat and receive responses.
+5. Retrieve the list of available AI models and assign a model to a conversation.
+6. Delete conversations when they are no longer needed.
+
+All conversational state, message history, and model selection are handled by the API server. The client focuses on presenting information.
 
 ### Automated AI Interaction Service:
 
