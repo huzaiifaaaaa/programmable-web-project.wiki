@@ -1,6 +1,6 @@
 |**Programmable Web Project** <br/>   *Spring 2026*||
 |:--------------------------------------: |:----                      
-|**Project title** |     |                       
+|**Project title** | ProBot    |                       
 |Author 1| Muhammad Huzaifa |                 
 |Author 2| Syed Safiulah Shah |                                             
 |Evaluation mode |       |

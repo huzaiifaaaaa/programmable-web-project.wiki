@@ -183,7 +183,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Overview||Muhammad Huzaifa| 1
+|Overview|Muhammad Huzaifa|1| 
 |Concepts & Relations|Syed Safiullah Shah|| 
 |API Consumers|Muhammad Huzaifa|1| 
 |Related Work|Syed Safiullah Shah|| 
