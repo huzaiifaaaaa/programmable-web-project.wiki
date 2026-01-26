@@ -2,7 +2,7 @@
 |:--------------------------------------: |:----                      
 |**Project title** | ProBot    |                       
 |Author 1| Muhammad Huzaifa |                 
-|Author 2| Syed Safiulah Shah |                                             
+|Author 2| Safi Shah |                                             
 |Evaluation mode |       |
 |API repo|               |
 |Client Repo|            |

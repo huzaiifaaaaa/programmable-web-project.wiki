@@ -97,7 +97,57 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The Conversational AI Web API is built around several core concepts that represent the main entities and their relationships within the system:
+
+**User**: Represents an authenticated individual who can access the API. Each user has credentials (username, email, password) and profile information. Users are the owners of conversations and can have multiple active chat sessions. A user must be authenticated to create conversations and send messages.
+
+**Conversation**: Represents a chat session between a user and an AI model. Each conversation belongs to exactly one user and is associated with one AI model. A conversation contains metadata such as title, creation timestamp, and last updated timestamp. Users can have zero or more conversations, and each conversation maintains its own independent context and history.
+
+**Message**: Represents a single exchange unit within a conversation. Each message belongs to exactly one conversation and has a role (either "user" or "assistant"), content (the text), and timestamp. Messages are ordered chronologically within a conversation, forming the chat history. A conversation may contain zero or more messages.
+
+**AI Model**: Represents a conversational AI model that can generate responses. Each model has identifying information such as name, version, and provider (e.g., GPT-4, Claude, internal LLM). Models are not created or modified by regular users but are managed at the system level. A conversation is associated with exactly one model at any given time, though the system may support switching models for a conversation.
+
+**Relationships**:
+- A User can have 0 or more Conversations (one-to-many)
+- Each Conversation belongs to exactly 1 User (many-to-one)
+- Each Conversation is associated with exactly 1 AI Model (many-to-one)
+- An AI Model can be used by 0 or more Conversations (one-to-many)
+- A Conversation contains 0 or more Messages (one-to-many)
+- Each Message belongs to exactly 1 Conversation (many-to-one)
+
+**Diagram**:
+```
+┌─────────────┐
+│    User     │
+│ ─────────── │
+│ - id        │
+│ - username  │
+│ - email     │
+│ - password  │
+└──────┬──────┘
+       │ 1
+       │ owns
+       │ *
+┌──────▼──────────┐         ┌─────────────┐
+│  Conversation   │    *    │  AI Model   │
+│ ─────────────── │◄────────┤ ─────────── │
+│ - id            │  uses   │ - id        │
+│ - title         │    1    │ - name      │
+│ - created_at    │         │ - version   │
+│ - updated_at    │         │ - provider  │
+└────────┬────────┘         └─────────────┘
+         │ 1
+         │ contains
+         │ *
+   ┌─────▼────────┐
+   │   Message    │
+   │ ──────────── │
+   │ - id         │
+   │ - role       │
+   │ - content    │
+   │ - timestamp  │
+   └──────────────┘
+```
 
 ---
 
@@ -165,9 +215,52 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+### OpenAI Chat Completions API
 
+**Link**: https://platform.openai.com/docs/api-reference/chat
 
-:pencil2: *Write your text here*
+**Functionality Overview**:
+The OpenAI Chat Completions API provides access to OpenAI's conversational AI models (such as GPT-4, GPT-3.5-turbo). The API allows developers to send a series of messages representing a conversation and receive AI-generated responses. It supports system messages for setting behavior, user messages for input, and assistant messages for AI responses. The API handles context management, token counting, and model-specific parameters like temperature and max tokens.
+
+Key features include:
+- Sending messages with specified roles (system, user, assistant)
+- Streaming responses for real-time interaction
+- Function calling capabilities for structured outputs
+- Multiple model options with varying capabilities and costs
+- Conversation history management through message arrays
+
+**API Classification**: 
+The OpenAI API is primarily a **RPC-style API** with RESTful conventions. 
+
+1. **RPC characteristics**: The primary endpoint `/v1/chat/completions` uses a verb-based naming pattern ("completions") and functions more like a remote procedure call. You POST a conversation history and receive a completion, which is more about invoking an operation than manipulating a resource state.
+https://github.com/huzaiifaaaaa/programmable-web-project.wiki.git
+2. **Example request**:
+```json
+POST https://api.openai.com/v1/chat/completions
+{
+  "model": "gpt-4",
+  "messages": [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Hello!"}
+  ]
+}
+```
+
+3. **RESTful conventions**: While it uses HTTP POST and JSON, it doesn't fully embrace REST principles. There's no resource manipulation (PUT/PATCH/DELETE), no hypermedia controls, and conversations are stateless - the API doesn't maintain conversation state between requests.
+
+4. **Stateless operation**: Each request is independent and must include the entire conversation context. The API doesn't store conversation history on the server side.
+
+**Example Client - ChatGPT Web Interface**:
+
+The official ChatGPT web interface (https://chat.openai.com) is a prominent client that uses the OpenAI API. Here's how it operates:
+
+1. **Session Management**: The web client maintains conversation context on the client side, storing the message history locally or in the user's account.
+
+2. **Message Exchange**: When a user types a message, the client sends a POST request to the API with the full conversation history (system prompt + all previous messages + new user message).
+
+3. **Model Selection**: Users can choose different models (GPT-4, GPT-3.5), and the client sends the selected model identifier with each request.
+
+The client handles all persistence, UI rendering, and conversation management, while the API focuses solely on generating responses based on the provided context.
 
 ---
 
@@ -175,7 +268,20 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+During this deliverable, AI tools were used to assist with the following tasks:
+
+**Tool Used**: ChatGPT 
+
+**How it was used**:
+1. **Content Generation**: AI was used to help structure and expand the API overview section, ensuring clarity and completeness in describing the Conversational AI Web API concept.
+
+2. **Research and Analysis**: AI helped research the OpenAI Chat Completions API as a related work example, providing analysis of its architecture and classification.
+
+3. **Documentation Writing**: AI assisted in drafting content for the API consumers section, ensuring comprehensive coverage of both web-based and automated service use cases.
+
+4. **Diagram Creation**: AI helped convert the text based instructions into an ASCII diagram representing the relationships between main concepts.
+
+All content generated by AI was reviewed, validated, and adapted to fit the specific requirements of this project. 
 
 ---
 
@@ -184,7 +290,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Overview|Muhammad Huzaifa|1| 
-|Concepts & Relations|Syed Safiullah Shah|| 
+|Concepts & Relations|Safi Shah|1| 
 |API Consumers|Muhammad Huzaifa|1| 
-|Related Work|Syed Safiullah Shah|| 
-|Use of AI|Syed Safiullah Shah|| 
+|Related Work|Safi Shah|0.5| 
+|Use of AI|Safi Shah|0.5| 
