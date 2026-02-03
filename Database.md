@@ -189,15 +189,15 @@ The database is designed to support a multi user and multi model AI chat environ
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+Tools used: Google Gemini
+
+- Formatting and creation of tables in Markdown.
 
 ---
 
 # Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|ERD Creation|Muhammad Huzaifa|0.5| 
+|Writing code |Muhammad Huzaifa|1| 
+|Documentation/Wiki|Muhammad Huzaifa|1| 
