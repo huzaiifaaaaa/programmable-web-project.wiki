@@ -143,6 +143,12 @@ The database is designed to support a multi user and multi model AI chat environ
 | created_at        | DateTime| ISO 8601            | Timestamp of the exchange           | Default: Now   | —         |
 
 
+## ERD:
+![alt text](<Programmable Web - ERD.png>)
+
+##### Tool: Lucidchart
+##### Link: https://lucid.app/lucidchart/8ca43a70-713c-4870-9d59-ed5cb9dca28c/edit?viewport_loc=-254%2C-1289%2C2206%2C1225%2C0_0&invitationId=inv_1e8721ff-fdb8-4ae0-b1b8-8b15b54b2903 
+
 ---
 
 ## Database implementation
