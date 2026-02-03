@@ -78,22 +78,70 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 The database is designed to support a multi user and multi model AI chat environment. It manages user identities, access permissions (roles), available AI engines (models), and the hierarchical structure of threads.
-<ol>
-	<li>UserRole: Defines the authorization levels within the system (e.g., Customer vs. Admin).</li>
-	<li>User: Represents the individuals who interacts with the API.</li>
-	<li>Model: Stores metadata for the various AI engines used to generate responses.</li>
-	<li>Chat: Acts as a container or "thread" for a specific series of interactions.</li>
-	<li>Conversation: Represents the actual "exchange" of message, storing both the user's request and the AI's response.</li>
-</ol>
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+### Model 1: `UserRole`
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+**Description:** Defines the authorization levels within the system (e.g., Customer vs. Admin).
+
+| Name        | Type    | Restrictions      | Description                         | Characteristics | Relations |
+|------------|---------|-------------------|-------------------------------------|-----------------|-----------|
+| role_id    | Integer | Unique, > 0       | Internal primary identifier         | Primary Key     | PK        |
+| role_name  | String  | Max 50 characters | Name of the role (e.g., Customer)   | Not Null        | —         |
+| description| String  | Max 255 characters| Summary of role permissions         | Optional        | —         |
+
+### Model 2: `User`
+
+**Description:**  Represents the individuals who interacts with the API.
+
+| Name        | Type     | Restrictions        | Description                         | Characteristics        | Relations |
+|------------|----------|---------------------|-------------------------------------|------------------------|-----------|
+| user_id    | Integer  | Unique, > 0         | Internal primary identifier         | Primary Key            | PK        |
+| user_key   | String   | 36 characters       | Public UUID for external lookups    | Unique, Default        | —         |
+| user_role  | Integer  | Valid role_id       | The permission level assigned       | Not Null               | FK (user_role.role_id) |
+| name       | String   | Max 100 characters  | Full name of the user               | Not Null               | —         |
+| email      | String   | Valid email format  | Unique login identifier             | Unique, Not Null       | —         |
+| password   | String   | Max 255 characters  | Secure hashed credential            | Not Null               | —         |
+| is_active  | Boolean  | True / False        | User status flag                    | Default: True          | —         |
+| created_at | DateTime | ISO 8601            | Timestamp of registration           | Default: Now           | —         |
+
+
+### Model 3: `Models`
+
+**Description:**  Stores metadata for the various AI engines used to generate responses.
+
+| Name       | Type     | Restrictions        | Description                         | Characteristics | Relations |
+|-----------|----------|---------------------|-------------------------------------|-----------------|-----------|
+| model_id  | Integer  | Unique, > 0         | Internal primary identifier         | Primary Key     | PK        |
+| model_key | String   | Max 50 characters   | Technical name (e.g., `gpt-4o`)     | Unique, Not Null| —         |
+| added_at  | DateTime | ISO 8601            | When the model was registered       | Default: Now   | —         |
+| is_active | Boolean  | True / False        | Availability of the model           | Default: True  | —         |
+
+### Model 4: `Chat`
+
+**Description:**  A logical container representing a unique chat thread or session created by a user.
+
+| Name        | Type     | Restrictions        | Description                         | Characteristics | Relations |
+|------------|----------|---------------------|-------------------------------------|-----------------|-----------|
+| chat_id    | Integer  | Unique, > 0         | Internal primary identifier         | Primary Key     | PK        |
+| chat_key   | String   | 36 characters       | Public UUID for the chat session    | Unique, Default | —         |
+| user_id    | Integer  | Valid user_id       | Owner of the chat thread            | Not Null        | FK (users.user_id) |
+| updated_at | DateTime | ISO 8601            | Last time the chat was modified     | Auto-update    | —         |
+| created_at | DateTime | ISO 8601            | When the chat was started           | Default: Now   | —         |
+
+### Model 5: `Conversation`
+
+**Description:** Represents the actual "exchange" of message, storing both the user's request and the AI's response.
+
+| Name              | Type     | Restrictions        | Description                         | Characteristics | Relations |
+|------------------|----------|---------------------|-------------------------------------|-----------------|-----------|
+| conversation_id  | Integer  | Unique, > 0         | Internal primary identifier         | Primary Key     | PK        |
+| conversation_key | String   | 36 characters       | Public UUID for the message pair    | Unique, Default | —         |
+| chat_id           | Integer | Valid chat_id       | The parent thread of this message   | Not Null        | FK (chats.chat_id) |
+| model_id          | Integer | Valid model_id      | The engine that generated the reply | Not Null        | FK (models.model_id) |
+| request           | Text    | Not Null            | The user's input prompt             | —               | —         |
+| response          | Text    | Not Null            | The AI's generated output           | —               | —         |
+| created_at        | DateTime| ISO 8601            | Timestamp of the exchange           | Default: Now   | —         |
+
 
 ---
 
