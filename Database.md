@@ -77,7 +77,14 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+The database is designed to support a multi user and multi model AI chat environment. It manages user identities, access permissions (roles), available AI engines (models), and the hierarchical structure of threads.
+<ol>
+	<li>UserRole: Defines the authorization levels within the system (e.g., Customer vs. Admin).</li>
+	<li>User: Represents the individuals who interacts with the API.</li>
+	<li>Model: Stores metadata for the various AI engines used to generate responses.</li>
+	<li>Chat: Acts as a container or "thread" for a specific series of interactions.</li>
+	<li>Conversation: Represents the actual "exchange" of message, storing both the user's request and the AI's response.</li>
+</ol>
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
