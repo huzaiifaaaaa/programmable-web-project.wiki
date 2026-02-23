@@ -54,10 +54,21 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+
+|  Resource name       | Resource url                               | Resource description                         | Supported Methods | Implemented     |
+|:-------------------:|:-------------------------------------------:|:--------------------------------------------:|:-----------------:|:---------------:|
+| Signup  			  | /api/v1/signup/                             | Register a new user account                  | POST              | UserRegistration|
+| Login               | /api/v1/login/                             | Exchange credentials for JWT                 | POST              | UserLogin       |
+| User Profile       | /api/v1/users/<uuid:user_key>/              | Retrieve user profile data                  | GET               | UserItem        |
+| Update User        | /api/v1/users/<uuid:user_key>/              | Update account details    | PUT               | UserItem        |
+| Delete User        | /api/v1/users/<uuid:user_key>/              | Permanently remove account                  | DELETE            | UserItem        |
+| Create Chat        | /api/v1/chats/                             | Create a new chat thread for a user          | POST              | ChatList        |
+| User Chat List     | /api/v1/users/<uuid:user_key>/chats/       | List all chat threads for a user            | GET               | UserChatList    |
+| Continue Chat      | /api/v1/chats/<uuid:chat_key>/messages/    | Send a new message to an existing chat       | POST              | MessageList     |
+| Delete Chat        | /api/v1/chats/<uuid:chat_key>/             | Delete a specific chat               | DELETE            | ChatItem        |
+| Message History    | /api/v1/chats/<uuid:chat_key>/messages/    | Get all messages in a thread                | GET               | MessageList     |
+
+| AI Models          | /api/v1/models/                            | List available AI engines (Cached)         | GET               | ModelList       |
 
 ---
 
