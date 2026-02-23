@@ -67,7 +67,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Continue Chat      | /api/v1/chats/<uuid:chat_key>/messages/    | Send a new message to an existing chat       | POST              | MessageList     |
 | Delete Chat        | /api/v1/chats/<uuid:chat_key>/             | Delete a specific chat               | DELETE            | ChatItem        |
 | Message History    | /api/v1/chats/<uuid:chat_key>/messages/    | Get all messages in a thread                | GET               | MessageList     |
-
 | AI Models          | /api/v1/models/                            | List available AI engines (Cached)         | GET               | ModelList       |
 
 ---
