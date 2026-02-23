@@ -208,12 +208,22 @@ When retrieving a user profile:
 
 ```json
 {
-  "key": "550e8400-e29b-41d4-a716-446655440000",
+  "user_key": "550e8400-e29b-41d4-a716-446655440000",
   "email": "alice@probot.com",
   "username": "alice",
-  "is_active": "true",
-  "created_at": "2023-10-05T15:48:00+01:00"
-}
+  "is_active": true,
+  "created_at": "2023-10-05T15:48:00Z",
+  "links": [
+    {
+      "rel": "self",
+      "href": "/api/v1/users/550e8400-e29b-41d4-a716-446655440000/"
+    },
+    {
+      "rel": "chats",
+      "href": "/api/v1/users/550e8400-e29b-41d4-a716-446655440000/chats/"
+    }
+  ]
+}```
 
 ---
 
