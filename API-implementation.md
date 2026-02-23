@@ -161,8 +161,6 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-# RESTful API Design Principles (Applied in Our System)
-
 Here are the core REST principles we follow, together with their concrete implementation in the current API:
 
 ## 1. Addressability
