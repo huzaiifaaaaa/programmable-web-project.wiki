@@ -57,17 +57,17 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url                               | Resource description                         | Supported Methods | Implemented     |
 |:-------------------:|:-------------------------------------------:|:--------------------------------------------:|:-----------------:|:---------------:|
-| Signup  			  | /api/v1/signup/                             | Register a new user account                  | POST              | UserRegistration|
-| Login               | /api/v1/login/                             | Exchange credentials for JWT                 | POST              | UserLogin       |
-| User Profile       | /api/v1/users/<uuid:user_key>/              | Retrieve user profile data                  | GET               | UserItem        |
-| Update User        | /api/v1/users/<uuid:user_key>/              | Update account details    | PUT               | UserItem        |
-| Delete User        | /api/v1/users/<uuid:user_key>/              | Permanently remove account                  | DELETE            | UserItem        |
-| Create Chat        | /api/v1/chats/                             | Create a new chat thread for a user          | POST              | ChatList        |
-| User Chat List     | /api/v1/users/<uuid:user_key>/chats/       | List all chat threads for a user            | GET               | UserChatList    |
-| Continue Chat      | /api/v1/chats/<uuid:chat_key>/messages/    | Send a new message to an existing chat       | POST              | MessageList     |
-| Delete Chat        | /api/v1/chats/<uuid:chat_key>/             | Delete a specific chat               | DELETE            | ChatItem        |
-| Message History    | /api/v1/chats/<uuid:chat_key>/messages/    | Get all messages in a thread                | GET               | MessageList     |
-| AI Models          | /api/v1/models/                            | List available AI engines (Cached)         | GET               | ModelList       |
+| Signup  			  | /api/v1/signup/                             | Register a new user account                  | POST              | Yes |
+| Login               | /api/v1/login/                             | Exchange credentials for JWT                 | POST              | Yes       |
+| User Profile       | /api/v1/users/<uuid:user_key>/              | Retrieve user profile data                  | GET               | Yes        |
+| Update User        | /api/v1/users/<uuid:user_key>/              | Update account details    | PUT               | Yes        |
+| Delete User        | /api/v1/users/<uuid:user_key>/              | Permanently remove account                  | DELETE            | Yes        |
+| Create Chat        | /api/v1/chats/                             | Create a new chat thread for a user          | POST              | Yes        |
+| User Chat List     | /api/v1/users/<uuid:user_key>/chats/       | List all chat threads for a user            | GET               | Yes    |
+| Continue Chat      | /api/v1/chats/<uuid:chat_key>/messages/    | Send a new message to an existing chat       | POST              | Yes     |
+| Delete Chat        | /api/v1/chats/<uuid:chat_key>/             | Delete a specific chat               | DELETE            | Yes        |
+| Message History    | /api/v1/chats/<uuid:chat_key>/messages/    | Get all messages in a thread                | GET               | Yes     |
+| AI Models          | /api/v1/models/                            | List available AI engines (Cached)         | GET               | Yes       |
 
 ---
 
