@@ -206,7 +206,7 @@ Clients should be able to **discover related resources** from the current respon
 - **Example**  
 When retrieving a user profile:
 
-```json
+<!-- ```json
 {
   "user_key": "550e8400-e29b-41d4-a716-446655440000",
   "email": "alice@probot.com",
@@ -223,7 +223,7 @@ When retrieving a user profile:
       "href": "/api/v1/users/550e8400-e29b-41d4-a716-446655440000/chats/"
     }
   ]
-}```
+} -->
 
 ---
 
