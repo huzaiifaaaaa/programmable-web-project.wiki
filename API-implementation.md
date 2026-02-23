@@ -161,7 +161,61 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+# RESTful API Design Principles (Applied in Our System)
+
+Here are the core REST principles we follow, together with their concrete implementation in the current API:
+
+## 1. Addressability
+
+Addressability ensures that **every significant piece of data (resource)** in our system can be reached via a **unique, stable URI**.
+
+- **Implementation**  
+  We use **public UUIDs** (keys) for all resources.  
+  This prevents internal database ID leakage and ensures that URIs remain permanent and unique even if the underlying storage changes.
+
+- **Example**  
+  To access a specific chat:  
+
+  `GET /api/v1/chats/550e8400-e29b-41d4-a716-446655440000/`
+
+
+## 2. Uniform Interface
+
+Our API follows standard **HTTP conventions**, so any client can understand how to interact with resources just by looking at the HTTP method.
+
+| Method   | Purpose                              | Example Use Case                          |
+|----------|--------------------------------------|--------------------------------------------|
+| `GET`    | Retrieve data (safe, no side effects) | Fetch message history of a chat            |
+| `POST`   | Create new resources                 | Register a user, add message to a chat     |
+| `PUT`    | Replace/update existing resource entirely | Edit complete user profile              |
+| `DELETE` | Remove a resource                    | Delete an entire chat thread               |
+
+## 3. Statelessness
+
+The server **does not store any client-specific context** (no sessions).
+
+- **Implementation**  
+Every request is completely independent and must contain **all necessary information**, most importantly the **JWT** in the `Authorization` header.
+`Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+- **Benefit**  
+Horizontal scalability becomes straightforward —any server instance can handle any request as long as it receives a valid token.
+
+## 4. Connectedness (HATEOAS)
+
+Clients should be able to **discover related resources** from the current response instead of hard-coding URLs.
+
+- **Example**  
+When retrieving a user profile:
+
+```json
+{
+  "key": "550e8400-e29b-41d4-a716-446655440000",
+  "email": "alice@probot.com",
+  "username": "alice",
+  "is_active": "true",
+  "created_at": "2023-10-05T15:48:00+01:00"
+}
 
 ---
 
