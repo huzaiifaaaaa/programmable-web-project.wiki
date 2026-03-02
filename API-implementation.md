@@ -344,9 +344,8 @@ Currently, tokens are distributed via the `/login/` response body. For future "A
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|User Routes & Logical Implementation |Zhenfei Sun|| 
+|LLM Routes & Logical Implementation |Safi Shah|1| 
+|Documentation/Wiki|Muhammad Huzaifa|1.5| 
 
 
