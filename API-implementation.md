@@ -249,24 +249,29 @@ Clients should be able to **discover related resources** from the current respon
 - **Example**  
 When retrieving a user profile:
 
-<!-- ```json
-{
-  "user_key": "550e8400-e29b-41d4-a716-446655440000",
-  "email": "alice@probot.com",
-  "username": "alice",
-  "is_active": true,
-  "created_at": "2023-10-05T15:48:00Z",
-  "links": [
-    {
-      "rel": "self",
-      "href": "/api/v1/users/550e8400-e29b-41d4-a716-446655440000/"
-    },
-    {
-      "rel": "chats",
-      "href": "/api/v1/users/550e8400-e29b-41d4-a716-446655440000/chats/"
-    }
-  ]
-} -->
+
+	```json
+	{
+    	"created_at": "2026-03-02T20:25:11.781677",
+    	"email": "alice@example.com",
+    	"is_active": true,
+    	"links": [
+        	{
+            	"href": "/api/v1/users/9a8064a6-237e-4678-b6ab-f9999c56e5e1/",
+            	"rel": "self"
+        	},
+        	{
+            	"href": "/api/v1/users/9a8064a6-237e-4678-b6ab-f9999c56e5e1/chats/",
+            	"rel": "chats"
+        	}
+    	],
+    	"name": "Alice",
+    	"role_name": "user",
+    	"user_id": 2,
+    	"user_key": "9a8064a6-237e-4678-b6ab-f9999c56e5e1",
+    	"user_role": 2
+	}
+	```
 
 ---
 
