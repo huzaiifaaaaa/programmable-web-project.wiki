@@ -142,7 +142,50 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+
+The API implementation is verified through a functional testing suite using `pytest`.
+
+#### Dependencies
+
+* **pytest**: Framework for running functional tests.
+* **coverage**: Tool for measuring statement coverage.
+* **pytest-flask**: Utility for testing Flask applications.
+
+#### How to Run Tests
+
+1. **Initialize Environment**: Ensure the virtual environment is active and dependencies are installed.
+2. **Execute Suite**:
+```bash
+pytest tests/test_api.py -v
+
+```
+
+
+3. **Generate Coverage Report**:
+```bash
+coverage run -m pytest tests/
+coverage report -m
+
+```
+
+#### REST Client Input/Output Description
+
+For manual testing (via Postman or Insomnia), ensure the following:
+
+* **Headers**: `Content-Type: application/json` and `Authorization: Bearer <JWT_TOKEN>` for protected routes.
+* **Body**: JSON objects for `POST` and `PUT` methods.
+* **Response**: Every response includes a standard JSON body and an appropriate HTTP status code (e.g., `201` for creation, `401` for expired tokens).
+
+---
+
+## 3. Reflection: Errors Solved via Testing
+
+> Through the implementation of our functional test suite, we identified and resolved three critical issues:
+> 1. **Authorization Bypass**: Initial tests revealed that any valid JWT could access any user profile. We solved this by implementing a check in `get_user` to ensure the `user_key` in the URL matches the `user_key` in the token claims.
+> 2. **Payload Over-Injection**: We discovered that a user could manually send a `user_role` in a `PUT` request to escalate their privileges. We added logic in `update_user` to explicitly forbid modifications to the role field.
+> 3. **Database Integrity**: Testing for duplicate emails highlighted a missing `db.session.rollback()` in our exception handling, which was causing subsequent requests to fail. This was corrected to ensure the session remains clean after a `409 Conflict`.
+> 
+> 
 
 ---
 
