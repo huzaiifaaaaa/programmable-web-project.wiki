@@ -271,11 +271,6 @@ When retrieving a user profile:
 ---
 
 ## Extras
-Based on the verified source code in `routes.py`, `auth_utils.py`, and `models.py`, here is the formal documentation for your **Extras** section. This content is tailored to match exactly what you have implemented to ensure you receive the full 5.0 points.
-
----
-
-### 3. Extras
 
 #### URL Converters
 
