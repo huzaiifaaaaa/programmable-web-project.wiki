@@ -310,6 +310,24 @@ While our implementation uses manual validation rather than an external library 
 
 #### Caching
 
+The API utilizes **Conditional GET** requests via **ETags** (Entity Tags) and **Cache-Control** headers to optimize performance and reduce server load.
+
+| Endpoint | Method | Cached? | Duration | Reason for Decision |
+| --- | --- | --- | --- | --- |
+| **User Profile** `/api/v1/users/<user_key>/` | `GET` | **Yes** | 60 seconds | User profiles change infrequently. ETags ensure the client only downloads data if the record has been modified. |
+| **List User Chats** `/api/v1/users/<user_key>/chats/` | `GET` | **No** | N/A | Highly dynamic endpoint; chat lists change frequently as new sessions are created or updated. |
+| **Message History** `/api/v1/chats/<chat_key>/messages/` | `GET` | **No** | N/A | Conversations grow with every interaction. Caching could result in users seeing incomplete or stale chat history. |
+| **API Index** `/` | `GET` | **No** | N/A | Diagnostic endpoint used to verify real-time environment and database status. |
+
+---
+
+### **Implementation Logic**
+
+* **Mechanism**: The `get_user` route uses the `If-None-Match` request header to compare the client's version with the server's current ETag.
+* **ETag Generation**: The ETag is a SHA-256 hash derived from the `user_key` and the `updated_at` timestamp of the User model.
+* **Cache Validation**: If the ETag matches, the server returns a **304 Not Modified** status with an empty body, significantly reducing bandwidth.
+* **Invalidation**: Caching is **automatically invalidated** whenever a `PUT` request updates the user. The `updated_at` field refreshes, which changes the generated ETag hash for subsequent requests.
+
 ---
 
 #### Authentication
@@ -343,6 +361,7 @@ Currently, tokens are distributed via the `/login/` response body. For future "A
 1. Code Improvement and Validation: Assisted in refining the code to handle edge cases.
 2. Testing: Generated the descriptive comment blocks for test_api.py to satisfy the "Functional Testing" requirement that every test must be commented with its goal and expected outcome.
 3. Documentation: To document the work done according to the grading requirements.
+4. Linting: Addressing issues pointed out by pylint.
 
 ---
 
