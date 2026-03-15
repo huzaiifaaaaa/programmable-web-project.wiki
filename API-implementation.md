@@ -55,20 +55,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
 
-|  Resource name       | Resource url                               | Resource description                         | Supported Methods | Implemented     |
-|:-------------------:|:-------------------------------------------:|:--------------------------------------------:|:-----------------:|:---------------:|
-| Signup  			  | /api/v1/signup/                             | Register a new user account                  | POST              | Yes |
-| Login               | /api/v1/login/                             | Exchange credentials for JWT                 | POST              | Yes       |
-| User Profile       | /api/v1/users/<uuid:user_key>/              | Retrieve user profile data                  | GET               | Yes        |
-| Update User        | /api/v1/users/<uuid:user_key>/              | Update account details    | PUT               | Yes        |
-| Delete User        | /api/v1/users/<uuid:user_key>/              | Permanently remove account                  | DELETE            | Yes        |
-| Create Chat        | /api/v1/chats/                             | Create a new chat thread for a user          | POST              | Yes        |
-| User Chat List     | /api/v1/users/<uuid:user_key>/chats/       | List all chat threads for a user            | GET               | Yes    |
-| Continue Chat      | /api/v1/chats/<uuid:chat_key>/messages/    | Send a new message to an existing chat       | POST              | Yes     |
-| Delete Chat        | /api/v1/chats/<uuid:chat_key>/             | Delete a specific chat               | DELETE            | Yes        |
-| Message History    | /api/v1/chats/<uuid:chat_key>/messages/    | Get all messages in a thread                | GET               | Yes     |
-| AI Models          | /api/v1/models/                            | List available AI engines (Cached)         | GET               | Yes       |
-
+| Resource name       | Resource url                               | Resource description                                                                 | Supported Methods     | Implemented |
+|:-------------------:|:-----------------------------------------:|:-----------------------------------------------------------------------------------:|:-------------------:|:-----------:|
+| User Account        | /api/v1/users/<uuid:user_key>/            | Manage user account (signup, login, profile, update, delete)                        | POST, GET, PUT, DELETE | Yes |
+| Chat Thread         | /api/v1/chats/ <br> /api/v1/users/<uuid:user_key>/chats/ <br> /api/v1/chats/<uuid:chat_key>/messages/ | Manage chat threads and messages (create, continue, list, delete, history)          | POST, GET, DELETE    | Yes |
+| AI Models           | /api/v1/models/                            | List available AI engines (cached)                                                 | GET                  | Yes |
 ---
 
 ## Basic implementation
