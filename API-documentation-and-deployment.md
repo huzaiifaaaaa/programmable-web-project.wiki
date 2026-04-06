@@ -68,7 +68,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+https://app.swaggerhub.com/apis/universityofoulu-bc7/pwp-probot-api/1.0.0
 
 
 ---
