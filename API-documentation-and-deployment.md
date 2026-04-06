@@ -164,7 +164,7 @@ We used Claude Code to assist in generating the documentation. The AI generated 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-| API Documentation | Muhammad Huzaifa | 1 hr| 
+| API Documentation & Hosting on Swagger | Muhammad Huzaifa | 1 hr| 
 | Documentation Validation| Muhammad Huzaifa | 0.5 hr | 
 |||| 
 |||| 
