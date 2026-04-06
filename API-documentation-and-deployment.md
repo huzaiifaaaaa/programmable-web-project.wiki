@@ -157,14 +157,14 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+We used Claude Code to assist in generating the documentation. The AI generated documentation was reviewed and validated, based on the code that had been provided to Claude.
 
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+| API Documentation | Muhammad Huzaifa | 1 hr| 
+| Documentation Validation| Muhammad Huzaifa | 0.5 hr | 
 |||| 
 |||| 
