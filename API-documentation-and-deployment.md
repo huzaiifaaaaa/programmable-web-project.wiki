@@ -160,7 +160,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
+Refer to 'prod' branch of code repository.
 
 ---
 
