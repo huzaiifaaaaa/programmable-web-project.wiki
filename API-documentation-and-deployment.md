@@ -115,7 +115,18 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+| Tool | Category | Role | Why Needed | Alternatives |
+|------|----------|------|------------|--------------|
+| **Ubuntu 22.04 LTS** | Operating System | Base OS for the cPouta virtual machine | Stable, secure Linux environment with long-term security support | Debian 12, CentOS Stream, Rocky Linux |
+| **Python 3.11** | Language | Core programming language for the API | Required for `datetime.UTC` used in the codebase; 3.10 is incompatible | Python 3.12, PyPy |
+| **Flask** | Web Framework | Lightweight WSGI framework for building the REST API | Minimal overhead, WSGI-compatible, ideal for REST APIs | FastAPI, Django REST, Node.js/Express |
+| **Gunicorn** | Application Server | WSGI server that runs Flask in production with multiple workers | Flask's built-in server is single-threaded and not production-safe; Gunicorn handles concurrent requests with 4 workers | uWSGI, Waitress, mod_wsgi |
+| **Nginx** | Web Server | Reverse proxy forwarding HTTP requests on port 80 to Gunicorn on port 5000 | Handles static content, protects Gunicorn from direct exposure, adds request headers | Apache, Caddy, Traefik |
+| **Supervisor** | Process Monitor | Manages Gunicorn process — auto-starts on boot, restarts on crash, centralised logging | Without it the API stops on crash or reboot; provides `autostart`, `autorestart` and log management | systemd, PM2, Circus |
+| **SQLite** | Database | File-based persistent storage for the application | No separate server process needed; ideal for single-VM deployment | PostgreSQL, MySQL, MongoDB |
+| **SQLAlchemy** | ORM | Abstracts database interactions for the Flask app | Decouples app logic from the database engine; allows future migration to PostgreSQL | Peewee, raw SQL, Django ORM |
+| **pip + venv** | Package Manager | Manages Python dependencies in an isolated environment | Prevents conflicts between system and app packages; dependencies pinned via `requirements.txt` | Poetry, Pipenv, conda |
+| **CSC cPouta** | Cloud Infrastructure | Provides the VM, public floating IP, and network security groups | Dedicated VM with full root access and configurable networking required for custom server setup | AWS EC2, GCP, Azure VM, DigitalOcean |
 
 ---
 
