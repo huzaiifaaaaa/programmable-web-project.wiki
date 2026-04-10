@@ -160,7 +160,417 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-Refer to 'prod' branch of code repository.
+## 1. Deployment Overview
+
+The ProBot API is deployed on **CSC cPouta**, the Finnish academic cloud platform based on OpenStack. The API is publicly accessible at:
+
+```
+https://86.50.168.242
+```
+
+> A self-signed SSL certificate is used since no domain name is available. Browsers will show a security warning — click **Advanced → Proceed** to continue. For API clients, use the `-k` flag: `curl -k https://86.50.168.242`
+
+The deployment stack follows a standard production architecture:
+
+```
+Client → Internet → Nginx (reverse proxy + SSL) → Gunicorn (WSGI) → Flask (API) → SQLite (DB)
+```
+
+Supervisor manages the Gunicorn process, ensuring the API automatically starts on boot and restarts on failure.
+
+---
+
+## 2. Development Environment
+
+### 2.1 Cloud Platform
+
+The API is deployed on **CSC cPouta**, an OpenStack-based IaaS cloud platform provided by CSC — IT Center for Science, Finland. cPouta is available to Finnish universities and research institutions and provides virtual machines with public floating IPs.
+
+| Resource | Value |
+|----------|-------|
+| Platform | CSC cPouta (OpenStack) |
+| VM Image | Ubuntu 22.04 LTS |
+| VM Flavor | standard.small |
+| Public IP | 86.50.168.242 |
+| Branch | `prod` |
+
+### 2.2 Security Group Rules
+
+The following ports are open in the cPouta security group:
+
+| Port | Protocol | Purpose |
+|------|----------|---------|
+| 22 | TCP | SSH access for administration |
+| 80 | TCP | HTTP (redirects to HTTPS via Nginx) |
+| 443 | TCP | HTTPS (SSL-terminated by Nginx) |
+
+---
+
+## 3. Web Server and Application Server
+
+### 3.1 Application Server — Gunicorn
+
+**What it is:** Gunicorn (Green Unicorn) is a Python WSGI HTTP server for Unix systems.
+
+**Why Gunicorn was chosen:**
+
+Flask's built-in development server (`flask run`) is explicitly not suitable for production — it is single-threaded, does not handle concurrent requests, and lacks stability guarantees. A proper WSGI application server is required.
+
+Gunicorn was selected because:
+- It is **natively compatible with Flask** — Flask is a WSGI application and Gunicorn implements the WSGI interface directly.
+- It supports **multiple worker processes** (configured with 4 workers), enabling concurrent request handling without threading complexity.
+- It has a **simple configuration model** compared to alternatives like uWSGI, which requires more complex `.ini` file configuration.
+- It integrates cleanly as a **backend for Nginx** via a local TCP socket (`127.0.0.1:5000`).
+
+**Alternatives considered:**
+- `uWSGI` — more feature-rich but significantly more complex to configure. Overkill for this deployment.
+- `Waitress` — simpler but single-process; does not support multiple workers.
+- `mod_wsgi` — requires Apache; not compatible with our Nginx-based setup.
+
+**Configuration:**
+
+```ini
+command=/home/ubuntu/programmable-web-project/venv/bin/gunicorn \
+    --bind 0.0.0.0:5000 \
+    --workers 4 \
+    "probotapi.app:app"
+```
+
+4 workers are used following the recommended formula of `(2 × CPU cores) + 1` for I/O-bound applications.
+
+---
+
+### 3.2 Web Server — Nginx
+
+**What it is:** Nginx is a high-performance HTTP server and reverse proxy.
+
+**Why Nginx was chosen:**
+
+Nginx sits in front of Gunicorn and handles all incoming internet traffic. It serves three critical roles:
+
+1. **Reverse proxy** — forwards HTTP requests from the internet to Gunicorn on `127.0.0.1:5000`, keeping Gunicorn isolated from direct internet exposure.
+2. **SSL/TLS termination** — handles HTTPS on port 443, decrypts traffic, and forwards plain HTTP internally. This keeps SSL logic out of the application layer.
+3. **HTTP → HTTPS redirect** — all traffic on port 80 is permanently redirected (301) to HTTPS, enforcing encrypted communication.
+
+Nginx was selected over alternatives because:
+- It is **lightweight and highly efficient** at handling concurrent connections, far outperforming Apache for reverse proxy workloads.
+- It has **native SSL termination support** with minimal configuration.
+- It is the **industry standard** for Flask/Gunicorn deployments.
+- Apache was considered but is heavier and better suited for serving static files or CGI applications, not reverse proxying.
+- Caddy automates HTTPS via Let's Encrypt but requires a valid domain name, which is not available in this deployment.
+
+**Configuration (`deployment/nginx/probotapi.conf`):**
+
+---
+
+## 4. VM Configuration
+
+### 4.1 Virtual Machine Specification
+
+| Property | Value |
+|----------|-------|
+| Cloud Provider | CSC cPouta (OpenStack) |
+| OS | Ubuntu 22.04 LTS |
+| Flavor | standard.small |
+| Public IP | 86.50.168.242 (floating IP) |
+| SSH Key Type | ED25519 |
+| Python Version | 3.11.x |
+
+### 4.2 Installed System Packages
+
+```bash
+python3.11
+python3.11-venv
+python3.11-dev
+git
+nginx
+supervisor
+openssl
+software-properties-common
+```
+
+### 4.3 Application Directory Layout on VM
+
+```text
+/home/ubuntu/programmable-web-project/     # Application root (prod branch)
+    venv/                                  # Python 3.11 virtual environment
+    probotapi/                             # Flask application
+    deployment/                            # Scripts and configs
+    pro_bot_prod.db                        # SQLite database (created at runtime)
+
+/etc/nginx/
+    ssl/probotapi.crt                      # SSL certificate
+    ssl/probotapi.key                      # SSL private key
+    sites-available/probotapi              # Nginx site config
+    sites-enabled/probotapi                # Symlink to above
+
+/etc/supervisor/conf.d/
+    probotapi.conf                         # Supervisor process config
+
+/var/log/probotapi/
+    probotapi.out.log                      # Application stdout logs
+    probotapi.err.log                      # Application stderr/error logs
+
+/var/log/nginx/
+    probotapi.access.log                   # Nginx access log
+    probotapi.error.log                    # Nginx error log
+```
+
+### 4.4 Environment Variables
+
+The application is configured via a `.env` file at the project root:
+
+```env
+APP_ENV=prod
+JWT_SECRET=<long-random-secret>
+JWT_EXPIRE_SECONDS=3600
+GEMINI_API_KEY=<gemini-api-key>
+GEMINI_MODEL=gemini-3-flash-preview
+```
+
+| Variable | Description |
+|----------|-------------|
+| `APP_ENV` | Selects the database file (`pro_bot_prod.db` in production) |
+| `JWT_SECRET` | Secret key for signing JWT tokens |
+| `JWT_EXPIRE_SECONDS` | Token expiry duration in seconds |
+| `GEMINI_API_KEY` | API key for Google Gemini LLM integration |
+| `GEMINI_MODEL` | Default Gemini model identifier |
+
+---
+
+## 5. Monitor and Control System
+
+### 5.1 Supervisor
+
+Supervisor is used as the process control system for managing the Gunicorn process in production.
+
+**Why Supervisor:**
+- Explicitly recommended in the course evaluation criteria.
+- Ensures the API process **automatically starts** when the VM boots (`autostart=true`).
+- **Automatically restarts** the process if it crashes (`autorestart=true`), providing high availability.
+- Provides **centralised log management** — stdout and stderr are written to `/var/log/probotapi/`.
+- Simple, human-readable `.conf` file format.
+
+**Supervisor configuration (`deployment/supervisor/probotapi.conf`):**
+
+```ini
+[program:probotapi]
+command=/home/ubuntu/programmable-web-project/venv/bin/gunicorn --bind 0.0.0.0:5000 --workers 4 "probotapi.app:app"
+directory=/home/ubuntu/programmable-web-project
+user=ubuntu
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stderr_logfile=/var/log/probotapi/probotapi.err.log
+stdout_logfile=/var/log/probotapi/probotapi.out.log
+```
+
+### 5.2 Supervisor Commands
+
+```bash
+sudo supervisorctl status probotapi        # Check process status
+sudo supervisorctl start probotapi         # Start the process
+sudo supervisorctl stop probotapi          # Stop the process
+sudo supervisorctl restart probotapi       # Restart the process
+sudo supervisorctl tail probotapi stdout   # Tail stdout logs
+sudo supervisorctl tail probotapi stderr   # Tail error logs
+```
+
+### 5.3 Log Monitoring
+
+```bash
+# Real-time application logs
+tail -f /var/log/probotapi/probotapi.out.log
+tail -f /var/log/probotapi/probotapi.err.log
+
+# Nginx access and error logs
+tail -f /var/log/nginx/probotapi.access.log
+tail -f /var/log/nginx/probotapi.error.log
+```
+
+---
+
+## 6. SSL Certificate Management
+
+Since the deployment uses a public IP address without a domain name, a **self-signed SSL certificate** is generated using OpenSSL. This enables HTTPS encryption without requiring a domain or a third-party certificate authority.
+
+### 6.1 Certificate Details
+
+| Property | Value |
+|----------|-------|
+| Type | Self-signed (X.509) |
+| Algorithm | RSA 2048-bit |
+| Validity | 365 days |
+| Generated by | OpenSSL (via `setup_environment.sh`) |
+| Certificate path | `/etc/nginx/ssl/probotapi.crt` |
+| Private key path | `/etc/nginx/ssl/probotapi.key` |
+| TLS protocols | TLSv1.2, TLSv1.3 |
+
+### 6.2 Certificate Generation
+
+The certificate is automatically generated during `setup_environment.sh`:
+
+```bash
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout /etc/nginx/ssl/probotapi.key \
+    -out /etc/nginx/ssl/probotapi.crt \
+    -subj "/C=FI/ST=Helsinki/L=Helsinki/O=ProBot/CN=86.50.168.242"
+```
+
+### 6.3 Certificate Renewal
+
+Certificates expire after 365 days. To regenerate manually:
+
+```bash
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout /etc/nginx/ssl/probotapi.key \
+    -out /etc/nginx/ssl/probotapi.crt \
+    -subj "/C=FI/ST=Helsinki/L=Helsinki/O=ProBot/CN=86.50.168.242"
+sudo systemctl restart nginx
+```
+
+> If a domain name becomes available in the future, the self-signed certificate can be replaced with a free Let's Encrypt certificate using `certbot --nginx -d yourdomain.com`, which automates renewal every 90 days.
+
+---
+
+## 7. Setup and Deployment Guide
+
+### 7.1 Prerequisites
+
+- Access to a CSC cPouta account
+- A running Ubuntu 22.04 VM with a floating public IP
+- Security group allowing ports 22, 80, 443
+- SSH key pair configured
+
+### 7.2 Step 1 — SSH Into the VM
+
+```bash
+ssh ubuntu@86.50.168.242
+```
+
+### 7.3 Step 2 — Clone the Repository (prod branch)
+
+```bash
+git clone -b prod https://github.com/your-username/programmable-web-project.git
+cd programmable-web-project
+```
+
+### 7.4 Step 3 — Run Environment Setup
+
+```bash
+chmod +x deployment/setup_environment.sh
+./deployment/setup_environment.sh
+```
+
+This script installs all system packages, creates the Python virtual environment, installs dependencies, generates the SSL certificate, and creates log directories.
+
+### 7.5 Step 4 — Configure Environment Variables
+
+```bash
+cp .env.example .env
+nano .env
+```
+
+Set `APP_ENV=prod`, `JWT_SECRET`, and `GEMINI_API_KEY` at minimum.
+
+### 7.6 Step 5 — Deploy
+
+```bash
+chmod +x deployment/deploy.sh
+./deployment/deploy.sh
+```
+
+This copies Nginx and Supervisor configs, enables the site, restarts Nginx, and starts the API under Supervisor.
+
+### 7.7 Step 6 — Verify
+
+```bash
+chmod +x deployment/test_environment.sh
+./deployment/test_environment.sh
+```
+
+### 7.8 Redeployment (after code changes)
+
+```bash
+git pull origin prod
+sudo supervisorctl restart probotapi
+```
+
+---
+
+## 8. Environment Verification
+
+The `test_environment.sh` script performs 14 automated checks to verify the full deployment stack is correctly configured:
+
+```
+==> Running environment checks...
+
+[PASS] Python 3.11 installed
+[PASS] pip installed
+[PASS] Gunicorn installed
+[PASS] Nginx installed
+[PASS] Supervisor installed
+[PASS] SSL certificate exists
+[PASS] SSL key exists
+[PASS] Nginx config valid
+[PASS] Nginx is running
+[PASS] Supervisor is running
+[PASS] ProBot process running
+[PASS] API responding on port 5000
+[PASS] API responding via Nginx HTTP
+[PASS] API responding via HTTPS
+
+==> Results: 14 passed, 0 failed
+```
+
+Additional manual verification:
+
+```bash
+# Test root endpoint
+curl -k https://86.50.168.242/
+
+# Expected response:
+# {"message": "ProBot API is running!", "environment": "prod", "database": "sqlite:///pro_bot_prod.db"}
+```
+
+---
+
+## 9. Managing the Application
+
+### Start / Stop / Restart
+
+```bash
+sudo supervisorctl start probotapi
+sudo supervisorctl stop probotapi
+sudo supervisorctl restart probotapi
+sudo supervisorctl status probotapi
+```
+
+### View Logs
+
+```bash
+tail -f /var/log/probotapi/probotapi.out.log   # Application output
+tail -f /var/log/probotapi/probotapi.err.log   # Application errors
+tail -f /var/log/nginx/probotapi.access.log    # HTTP access log
+tail -f /var/log/nginx/probotapi.error.log     # Nginx errors
+```
+
+### Nginx Management
+
+```bash
+sudo nginx -t                    # Test configuration
+sudo systemctl reload nginx      # Reload config without downtime
+sudo systemctl restart nginx     # Full restart
+```
+
+### Update and Redeploy
+
+```bash
+cd ~/programmable-web-project
+git pull origin prod
+sudo supervisorctl restart probotapi
+```
 
 ---
 
@@ -168,7 +578,7 @@ Refer to 'prod' branch of code repository.
 
 ---
 
-We used Claude Code to assist in generating the documentation. The AI generated documentation was reviewed and validated, based on the code that had been provided to Claude. For deployment Claude was used to generate and validate the deployment configurations (nginx, supervisor).
+We used Claude Code to assist in generating the documentation. The AI generated documentation was reviewed and validated, based on the code that had been provided to Claude. For deployment Claude was used to generate and validate the deployment configurations (nginx, supervisor). Also used for documentation!
 
 ---
 
