@@ -168,7 +168,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-We used Claude Code to assist in generating the documentation. The AI generated documentation was reviewed and validated, based on the code that had been provided to Claude.
+We used Claude Code to assist in generating the documentation. The AI generated documentation was reviewed and validated, based on the code that had been provided to Claude. For deployment Claude was used to generate and validate the deployment configurations (nginx, supervisor).
 
 ---
 
@@ -177,5 +177,4 @@ We used Claude Code to assist in generating the documentation. The AI generated 
 |:------: |:----------:|:----------------:|
 | API Documentation & Hosting on Swagger | Muhammad Huzaifa | 1 hr| 
 | Documentation Validation| Muhammad Huzaifa | 0.5 hr | 
-|||| 
-|||| 
+| Deployment | Muhammad Huzaifa | 2 hr | 
