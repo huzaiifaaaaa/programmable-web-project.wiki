@@ -59,7 +59,9 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+ProBot Client is a single-page web application (React + Bootstrap) that provides a ChatGPT-style chat interface for the ProBot REST API. The goal of the application is to make the ProBot AI conversation API accessible to any user through a browser, without requiring any technical knowledge or use of tools like curl or Postman.
+
+A user would want to use this application to have natural, real-time AI-powered conversations through a clean and familiar interface. The client supports creating and managing multiple chat sessions, switching between different Gemini AI models, and reviewing previous conversations — all in one place.
 
 ---
 
@@ -79,8 +81,80 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
+### Functionality Provided by the RESTful API
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+The client consumes the following ProBot API resources:
+
+| Resource  | Method | Endpoint                                      | Purpose                                      | Auth |
+|-----------|--------|-----------------------------------------------|----------------------------------------------|------|
+| Auth      | POST   | `/api/v1/signup/`                             | Register a new user account                  | No   |
+| Auth      | POST   | `/api/v1/login/`                              | Authenticate and receive a JWT token         | No   |
+| Chats     | GET    | `/api/v1/users/<user_key>/chats/`             | Load all chats for the logged-in user        | Yes  |
+| Chats     | POST   | `/api/v1/chats/`                              | Create a new chat session                    | Yes  |
+| Chats     | DELETE | `/api/v1/chats/<chat_key>/`                   | Delete a chat session                        | Yes  |
+| Messages  | GET    | `/api/v1/chats/<chat_key>/messages/`          | Load message history for a chat              | Yes  |
+| Messages  | POST   | `/api/v1/chats/<chat_key>/messages/`          | Send a message and receive an AI reply       | Yes  |
+
+---
+
+### Use Case Diagram
+
+
+```
+                    ┌──────────────────────────────────────────────┐
+                    │              ProBot Web Client                │
+                    │                                              │
+ ┌──────────┐       │  ┌──────────────────────────────────────┐   │
+ │          │───────┼─▶│ UC1: Register a new account          │   │
+ │          │       │  │      POST /api/v1/signup/            │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC2: Log in with email and password   │   │
+ │          │       │  │      POST /api/v1/login/             │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC3: View all chat sessions           │   │
+ │          │       │  │      GET /api/v1/users/<key>/chats/  │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │  User    │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC4: Search chats (client-side)       │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC5: Create a new chat session        │   │
+ │          │       │  │      POST /api/v1/chats/             │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC6: Open a chat and view messages    │   │
+ │          │       │  │      GET /chats/<key>/messages/      │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC7: Send a message to AI             │   │
+ │          │       │  │      POST /chats/<key>/messages/     │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC8: Select AI model for response     │   │
+ │          │       │  │      (model_key param in POST body)  │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ │          │───────┼─▶┌──────────────────────────────────────┐   │
+ │          │       │  │ UC9: Copy a message to clipboard      │   │
+ │          │       │  │      (client-side, no API call)      │   │
+ │          │       │  └──────────────────────────────────────┘   │
+ │          │       │                                              │
+ └──────────┘───────┼─▶┌──────────────────────────────────────┐   │
+                    │  │ UC10: Delete a chat session           │   │
+                    │  │       DELETE /chats/<chat_key>/      │   │
+                    │  └──────────────────────────────────────┘   │
+                    │                                              │
+                    └──────────────────────────────────────────────┘
+```
 
 ---
 
@@ -101,7 +175,76 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+
+The client follows a ChatGPT-style layout with a persistent collapsible sidebar and a main conversation area.
+
+**Screen 1 — Login / Sign Up**
+```
+┌─────────────────────────────────────┐
+│                                     │
+│           ⚙  ProBot                 │
+│    AI-powered conversation          │
+│                                     │
+│  ┌─────────────────────────────┐   │
+│  │ Email address               │   │
+│  │ [you@example.com          ] │   │
+│  │                             │   │
+│  │ Password                    │   │
+│  │ [********************     ] │   │
+│  │                             │   │
+│  │  [      Sign In           ] │   │
+│  └─────────────────────────────┘   │
+│                                     │
+│    Don't have an account? Create    │
+└─────────────────────────────────────┘
+```
+
+**Screen 2 — Main Layout (sidebar open)**
+```
+┌──────────────┬──────────────────────────────────────────┐
+│ ⚙ ProBot  ✕ │  ⚙ Chat 8b5dcf89   [Gemini 3 Flash ▼]  │
+│              ├──────────────────────────────────────────┤
+│ [+ New Chat] │                                          │
+│              │                                          │
+│ 🔍 Search..  │        ⚙  Start the conversation        │
+│              │    Send a message to begin chatting      │
+│ ──────────── │                                          │
+│ 💬 Chat 8b5d │                                          │
+│    25 Apr    │   👤  Hello!                     14:32   │
+│              │                                          │
+│ 💬 Chat 6d44 │  ⚙  Hi! How can I help?  14:32  □      │
+│    24 Apr    │                                          │
+│              ├──────────────────────────────────────────┤
+│ ──────────── │  [ Type a message...            ] [▶]   │
+│ 👤 test user │                                          │
+│          [↩] │                                          │
+└──────────────┴──────────────────────────────────────────┘
+```
+
+**Screen 3 — Sidebar Collapsed**
+```
+┌────┬──────────────────────────────────────────────────┐
+│⚙ ☰ │  ⚙ Chat 8b5dcf89      [Gemini 3 Flash ▼]       │
+│    ├──────────────────────────────────────────────────┤
+│    │                                                  │
+│    │    👤  Hello!                           14:32    │
+│    │                                                  │
+│    │  ⚙  Hi! How can I help?   14:32   □            │
+│    │                                                  │
+│[↩] ├──────────────────────────────────────────────────┤
+│    │  [ Type a message...                    ] [▶]   │
+└────┴──────────────────────────────────────────────────┘
+```
+
+**Screenshots of the final client:**
+
+![alt text](<Screenshot 2026-04-26 at 16.18.48.png>)
+
+![alt text](<Screenshot 2026-04-26 at 16.18.53.png>)
+
+![alt text](<Screenshot 2026-04-26 at 16.19.23.png>)
+
+![alt text](<Screenshot 2026-04-26 at 16.19.33.png>)
 
 ---
 
@@ -121,7 +264,40 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Add your diagrams here*
+
+```
+         ┌──────────┐          ┌────────────┐
+         │  /login  │◀────────▶│  /signup   │
+         └────┬─────┘          └─────┬──────┘
+              │ on success           │ on success
+              │ ◀────────────────────┘
+              ▼
+   ┌────────────────────────────────────────────────────┐
+   │             /chats  (sidebar layout)               │
+   │                                                    │
+   │  ┌──────────────────┐     ┌──────────────────────┐ │
+   │  │  Welcome screen  │     │   /chats/:chat_key   │ │
+   │  │  (no chat open)  │     │   (chat open)        │ │
+   │  │                  │     │                      │ │
+   │  │  [+ New Chat]────┼────▶│  - view messages     │ │
+   │  └──────────────────┘     │  - send message      │ │
+   │                           │  - select model      │ │
+   │  Sidebar:                 │  - copy message      │ │
+   │  • click chat ────────────▶                      │ │
+   │  • search chats           └──────────────────────┘ │
+   │  • delete chat (modal)                             │
+   │  • collapse sidebar                                │
+   │  • logout ─────────────────────────────────────────┼──▶ /login
+   └────────────────────────────────────────────────────┘
+
+Transition rules:
+- Unauthenticated users → always redirected to /login
+- After login or signup → /chats (welcome screen)
+- Click chat in sidebar → loads chat in main area (no page reload)
+- Create new chat → immediately opens the new chat
+- Delete currently open chat → returns to welcome screen
+- Logout → /login
+```
 
 ## Client implementation
 
