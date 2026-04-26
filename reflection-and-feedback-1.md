@@ -45,9 +45,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ## Student name
 ---
 
-
-
-:pencil2: *Write the name of the student that wrote this section*
+Muhammad Huzaifa
 
 ---
 ## Future Work
@@ -65,9 +63,13 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+The API works well, but there are few things that can be improved:
 
+1. The database (SQLite) is simple to use, but it is not really suitable if multiple users are sending requests at the same time. A better db (e.g., PostgreSQL) can be used in production environment as it can handle concurrent connections and is more reliable.
 
-:pencil2: *Write here your text*
+2. The api's authentication mechanism, now token expire after a fixed time and the user gets logged out. A better approach would be to refresh tokens, this way the session stays alive without asking the user to log in again.
+
+3. The client could be smarter about the responses. I would add the ability to regenerate a response if the user is not happy with it.
 
 ---
 
@@ -86,8 +88,11 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
+I learned the following:
 
-:pencil2: *Write here your text*
+- Learned how to properly structure the project directory —separating files into routes, models, extensions
+- Learned about linting tools like PyLint
+- Learned better python coding practices, writing docstrings for functions
 
 ---
 
@@ -108,7 +113,11 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+Overall, working on this project was a great experience, learned alot from development to deployment! Most difficult part  was getting all the pieces to work together, when API was built it was manageable, but once client and the auxiliary service was added there were many more things that could go wrong. A small change in the API could break the client.
+
+The easiest part was the Flask itself. After understanding the structure, adding new endpoints was straightforward.
+
+The deployment part was challenging. I had worked previously with Azure, but deploying on cPouta was a new experience, getting comfortable with the platform took alot of time.
 
 ---
 
@@ -128,7 +137,10 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The course was well structured and was easy (atleast for me). AI tools assisted alot throughout the course.
+
+I would suggest to use more advanced technologies (e.g., Java, PostgreSQL, Azure...). Deployment part was difficult, a session on this would have helped alot. The exercises were helpful, especially the ones on hypermedia and API design.
+
 
 ---
 
