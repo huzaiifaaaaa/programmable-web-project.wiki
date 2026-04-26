@@ -330,7 +330,40 @@ Transition rules:
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+The ProBot Client is implemented as a React single-page application. All HTML is served as static files. No server-side HTML generation is used. The client communicates with the ProBot API entirely through JavaScript (Axios) using JSON.
+
+**Tech stack:**
+- React 18 (Create React App)
+- React Router v6 (client-side routing)
+- React Bootstrap + Bootstrap 5 (UI components)
+- Axios (HTTP client with JWT interceptor)
+- react-markdown (Markdown rendering for AI responses)
+- react-toastify (toast notifications)
+- react-icons (icon library)
+
+**Key implementation details:**
+- JWT token stored in `localStorage` and attached to all requests via an Axios interceptor
+- Global auth state managed via React Context (`AuthContext`)
+- All API calls centralised in `src/api/probot.js`
+- Protected routes redirect unauthenticated users to `/login`
+- Each conversation from the API is expanded into two message bubbles (user request + AI response)
+- Markdown in AI responses rendered with `react-markdown` including code block styling
+- Shift+Enter for multiline messages, Enter to send
+
+**Error handling:**
+
+| HTTP Code | User-facing message |
+|-----------|---------------------|
+| 400 | Field-level error from API response body |
+| 401 | "Session expired. Please log in again." |
+| 429 | "Rate limit reached. Please wait a moment." |
+| 500 | "Failed to [action]. Please try again." |
+| Network error | Axios error caught, toast notification shown |
+
+**AI-generated code disclosure:**
+The component structure, API client, routing setup, and CSS theme were generated with assistance from Claude Sonnet (Anthropic). All generated code was reviewed, tested, and adapted to match the actual ProBot API response structure by the team.
+
+**Repository:** `/client` — see `README.md` for full setup and run instructions.
 
 ---
 
@@ -354,7 +387,24 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+The ProBot Automated AI Interaction Service is a standalone Flask REST API that programmatically consumes the ProBot API without any direct user involvement. It acts as an automated backend client that authenticates itself, creates chat sessions, submits predefined prompts, retrieves AI responses, and stores results locally.
+
+**Goals of the service:**
+- Demonstrate that the ProBot API is not limited to interactive user interfaces but can also support backend services and automated integrations
+- Enable batch prompt evaluation across multiple tasks and models
+- Allow model comparison — sending the same prompt to multiple Gemini models and comparing response quality and speed
+- Support scheduled/recurring AI interactions that run automatically at configured intervals
+
+**Why this service is necessary and why using the API directly would be problematic:**
+
+Running batch jobs, scheduled tasks, and model evaluation pipelines directly on the ProBot API server would mix two fundamentally different use cases in the same codebase. Batch and scheduled tasks can be computationally heavy and would degrade performance for interactive users sharing the same server. Additionally, task results, comparison data, and scheduling configurations need their own storage — separate from the ProBot API's user and conversation database. This service isolates all of that in its own process, database, and codebase.
+
+**How it interacts with the API and client:**
+1. On startup, it registers a dedicated service account with the ProBot API (`autoservice@probot.fi`)
+2. It authenticates and stores a JWT token for all subsequent requests
+3. For each task, it creates a temporary chat session, sends the prompt, retrieves the response, stores the result locally, and deletes the chat
+4. Results are exposed via the service's own REST API, which the React client or any other consumer can query
+
 
 ---
 
@@ -374,7 +424,56 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+
+**Communication Diagram:**
+
+```
+  ┌──────────────┐          ┌───────────────────────┐          ┌──────────────────┐
+  │  API Client  │          │  AutoService (:6000)   │          │  ProBot (:5000)  │
+  │ (curl/React) │          │                        │          │                  │
+  └──────┬───────┘          └───────────┬────────────┘          └────────┬─────────┘
+         │                              │                                  │
+         │  POST /api/v1/run/task       │                                  │
+         │ ────────────────────────────▶│  POST /api/v1/login/             │
+         │  REST / HTTP / JSON          │ ────────────────────────────────▶│
+         │                              │  ◀── 200 {token}  REST/HTTP     │
+         │                              │                                  │
+         │                              │  POST /api/v1/chats/             │
+         │                              │ ────────────────────────────────▶│
+         │                              │  ◀── 201 {chat_key} REST/HTTP   │
+         │                              │                                  │
+         │                              │  POST /chats/<key>/messages/     │
+         │                              │ ────────────────────────────────▶│
+         │                              │  ◀── 201 {response} REST/HTTP   │
+         │                              │                                  │
+         │                              │  DELETE /api/v1/chats/<key>/     │
+         │                              │ ────────────────────────────────▶│
+         │                              │  ◀── 200 OK       REST/HTTP     │
+         │                              │                                  │
+         │  ◀── 201 {result}            │  [stores result in SQLite]       │
+         │  REST / HTTP / JSON          │                                  │
+
+  Communication types:
+  • Client ↔ AutoService : REST over HTTP, JSON
+  • AutoService ↔ ProBot  : REST over HTTP, JSON, Bearer JWT
+  • AutoService ↔ SQLite  : SQLAlchemy ORM, local file I/O
+```
+
+**Service API endpoints:**
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/v1/health` | Service health check |
+| `GET` | `/api/v1/models` | List available AI models |
+| `POST` | `/api/v1/run/task` | Run a single automated task |
+| `POST` | `/api/v1/run/batch` | Run a batch of tasks |
+| `POST` | `/api/v1/models/compare` | Compare models on the same prompt |
+| `GET` | `/api/v1/results` | List all results (with filters) |
+| `GET` | `/api/v1/results/<id>` | Get a specific result |
+| `DELETE` | `/api/v1/results/<id>` | Delete a result |
+| `GET` | `/api/v1/scheduled` | List scheduled tasks |
+| `POST` | `/api/v1/scheduled` | Create a scheduled task |
+| `DELETE` | `/api/v1/scheduled/<id>` | Delete a scheduled task |
 
 ---
 ## Auxiliary service implementation
@@ -408,7 +507,21 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Do not need to write anything here. Implement your service*
+storage and APScheduler for background scheduled task execution.
+
+**Tech stack:**
+- Flask 3.0 (REST API framework)
+- Flask-SQLAlchemy + SQLite (local result storage)
+- APScheduler (background scheduler for periodic tasks)
+- Requests (HTTP client for calling ProBot API)
+- Flask-CORS (cross-origin access)
+- python-dotenv (environment configuration)
+- PyLint (code quality)
+
+**AI-generated code disclosure:**
+The service architecture, Flask app factory, SQLAlchemy models, route handlers, and ProBot client were generated with assistance from Claude Sonnet (Anthropic). All generated code was reviewed, tested, and adapted by the team. The `autoservice@probot.fi` service account registration logic and APScheduler integration were implemented and debugged manually.
+
+**Repository:** `/service` — see `README.md` for full setup and run instructions.
 
 ---
 
@@ -417,15 +530,25 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+**Tools used:** Claude Sonnet (Anthropic), Gemini 1.5 Flash (Google)
+
+**How AI was used in this deliverable:**
+
+| Task | Tool | Usage |
+|------|------|-------|
+| React client scaffolding | Claude Sonnet | Generated component structure, routing, API client, and CSS theme |
+| Auxiliary service architecture | Claude Sonnet | Generated Flask app factory, SQLAlchemy models, routes, and ProBot HTTP client |
+| README documentation | Claude Sonnet | Generated setup instructions, API tables, and code structure descriptions |
+| Wiki documentation | Claude Sonnet | Generated use case diagrams, GUI layout diagrams, and screen workflow |
+| ProBot API (Gemini) | Gemini 1.5 Flash | Powers the AI responses in the chat interface |
+
+All AI-generated code was reviewed and tested by the team before inclusion in the repository.
 
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+| Client Development | Muhammad Huzaifa | 1.5 | 
+| Service Development | Muhammad Huzaifa | 1.5 | 
+| Documentation | Muhammad Huzaifa | 1 | 
