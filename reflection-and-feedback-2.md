@@ -86,8 +86,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+I would now write code in better coding standard, write proper comments and fully coverd test cases.
 
 ---
 
