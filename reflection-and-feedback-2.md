@@ -63,9 +63,11 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+Everything if the API works as expected, but we still can make more changes:
 
-
-:pencil2: *Write here your text*
+- We can use dynamic autentication token in the future
+- We can let user decide how long to kept logged in
+- We can implement email verification
 
 ---
 
