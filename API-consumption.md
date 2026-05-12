@@ -551,5 +551,8 @@ All AI-generated code was reviewed and tested by the team before inclusion in th
 |:------: |:----------:|:----------------:|
 | Client Development | Muhammad Huzaifa | 1.5 | 
 | Service Development | Muhammad Huzaifa | 1.5 | 
+|Client Development Help | Safi Shah | 1.5 | 
+| Documentation Review | Safi Shah | 0.5 | 
+
 | Documentation | Muhammad Huzaifa | 1 | 
 | Client Development | Zhenfei Sun | 1 | 
