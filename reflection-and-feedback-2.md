@@ -107,7 +107,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The most difficult part of this project for me is to properly orgainize the project structure. As the project develops, more and more features were added to it, and the project structure became complicated. Sometimes small changes can break the system. We have to properly decouple our code.
 
 ---
 
