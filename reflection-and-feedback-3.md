@@ -112,8 +112,8 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
-
+- Having prior experience with Flask, making the API's itself wasn't the hard part. The challenge was in doing everything right. Keeping track of PyLint, test cases, error handling, accurate response codes, scalability etc 
+- I wouldn't call it as hard, but these were things that I had to keep in mind of during development, and that made the course more engaging.
 ---
 
 ## Comments about the course
@@ -124,17 +124,13 @@ Comment where you encountered the main difficulties while doing your project wor
 
 <bloquote>
 Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?
-The course was incredibly engaging and had great learnings. One aspect where it could be improved is the communication part. Maybe one single group of students via discord or slack discussing challenges and solutions. Learning from each other's experiences. Receiving feedback etc. 
 
-Initially, I wasn't a fan of Lovelace but it grew on me and I get now why this course uses it. 
 
 </bloquote>
 
 </details>
 
 ---
-
-:pencil2: *Write here your text*
 
 The course was incredibly engaging and had great learnings. One aspect where it could be improved is the communication part. Maybe one single group of students via discord or slack discussing challenges and solutions. Learning from each other's experiences. Receiving feedback etc. 
 
