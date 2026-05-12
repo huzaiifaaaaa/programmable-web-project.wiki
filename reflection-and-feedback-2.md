@@ -127,7 +127,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+Everyting of course content is good for me.
+A small problem is the mailing list of teaching staff dosen't work for me, I don't know if it's the problem from my end.
 
 ---
 
