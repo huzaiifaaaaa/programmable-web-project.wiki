@@ -587,6 +587,8 @@ We used Claude Code to assist in generating the documentation. The AI generated 
 |:------: |:----------:|:----------------:|
 | API Documentation & Hosting on Swagger | Muhammad Huzaifa | 1 hr| 
 | Documentation Validation| Muhammad Huzaifa | 0.5 hr | 
+| Deployment Help | Safi Shah | 1 hr |
+| Documentation Review | Safi Shah | 0.5 hr | 
 | Deployment | Muhammad Huzaifa | 2 hr | 
 | Deployment | Zhenfei Sun | 1.5 hr | 
 | API structure document using openapi | Zhenfei Sun | 2 hr | 
