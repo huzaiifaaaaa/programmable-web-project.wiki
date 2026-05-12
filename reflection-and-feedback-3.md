@@ -57,9 +57,6 @@ Safi Shah
 </summary>
 
 <bloquote>
-- Since I contributed more to the LLM API's especially the google gemini client, so I will talk about that. The response time from LLM api's varies especially on the number of output tokens and weather we are using a reasoning model or not. I would add response streaming so that we don't have to wait for all of the response to be outputted and can see live outputs.
-- Gemini has strict strict rate limits, so to avoid those, I would also like to add a small open source model that could be used as an alternate. 
-- I would also like to have a better UI to make the API more accessible. 
 
 </bloquote>
 
@@ -69,9 +66,9 @@ Safi Shah
 
 
 
-:pencil2: *Write here your text*
-This course was honestly one of my favorites. It had a lot of pratical implementations and receiving feedback after each meeting was really good. What I would do differently next time is to build API's with response times and usability in mind, meaning if this api or any api which I build in the future gets deployed and real users use it. It should be scalable and must not be a blocker when fit in with other components.
-
+- Since I contributed more to the LLM API's especially the google gemini client, so I will talk about that. The response time from LLM api's varies especially on the number of output tokens and weather we are using a reasoning model or not. I would add response streaming so that we don't have to wait for all of the response to be outputted and can see live outputs.
+- Gemini has strict strict rate limits, so to avoid those, I would also like to add a small open source model that could be used as an alternate. 
+- I would also like to have a better UI to make the API more accessible. 
 ---
 
 ## Lessons learnt
