@@ -70,6 +70,7 @@ Safi Shah
 
 
 :pencil2: *Write here your text*
+This course was honestly one of my favorites. It had a lot of pratical implementations and receiving feedback after each meeting was really good. What I would do differently next time is to build API's with response times and usability in mind, meaning if this api or any api which I build in the future gets deployed and real users use it. It should be scalable and must not be a blocker when fit in with other components.
 
 ---
 
@@ -92,7 +93,11 @@ Discuss in this section the things that you would have done differently if you s
 
 
 :pencil2: *Write here your text*
-This course was honestly one of my favorites. It had a lot of pratical implementations and receiving feedback after each meeting was really good. What I would do differently next time is to build API's with response times and usability in mind, meaning if this api or any api which I build in the future gets deployed and real users use it. It should be scalable and must not be a blocker when fit in with other components.
+
+- Practical software development norms. 
+- Use of correct error codes and the nuances between them. 
+- Importance of test coverage. 
+
 ---
 
 
@@ -124,7 +129,9 @@ Comment where you encountered the main difficulties while doing your project wor
 
 <bloquote>
 Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?
+The course was incredibly engaging and had great learnings. One aspect where it could be improved is the communication part. Maybe one single group of students via discord or slack discussing challenges and solutions. Learning from each other's experiences. Receiving feedback etc. 
 
+Initially, I wasn't a fan of Lovelace but it grew on me and I get now why this course uses it. 
 
 </bloquote>
 
@@ -133,6 +140,10 @@ Make sincere comments about the course. How this course could be improved? What 
 ---
 
 :pencil2: *Write here your text*
+
+The course was incredibly engaging and had great learnings. One aspect where it could be improved is the communication part. Maybe one single group of students via discord or slack discussing challenges and solutions. Learning from each other's experiences. Receiving feedback etc. 
+
+Initially, I wasn't a fan of Lovelace but it grew on me and I get now why this course uses it. 
 
 ---
 
