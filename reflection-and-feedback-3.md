@@ -87,8 +87,6 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
-
 - Practical software development norms. 
 - Use of correct error codes and the nuances between them. 
 - Importance of test coverage. 
