@@ -74,9 +74,9 @@ Safi Shah
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
-- Practical software development norms. 
-- Use of correct error codes and the nuances between them. 
-- Importance of test coverage. 
+- Practical software development norms. Correct development practices that make the process and collaboration with the team easier. Having teammates with a diverse background was really good, and we got to learn from each other.
+- Use of correct error codes and the nuances between them. I never really paid a lot of attention of error codes before this project.
+- Importance of test coverage and how it help us in practical deployments. 
 
 <bloquote>
 Discuss in this section the things that you would have done differently if you started the project after this course ends.
@@ -110,8 +110,8 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-- Having prior experience with Flask, making the API's itself wasn't the hard part. The challenge was in doing everything right. Keeping track of PyLint, test cases, error handling, accurate response codes, scalability etc 
-- I wouldn't call it as hard, but these were things that I had to keep in mind of during development, and that made the course more engaging.
+- Having prior experience with Flask, making the API's itself wasn't the hard part. The challenge was in doing everything right. Keeping track of PyLint, test cases, error handling, accurate response codes, scalability etc. I wouldn't call it as hard, but these were things that I had to keep in mind of during development, and that made the course challenging.
+- One thing that I took time was handling the Gemini LLM API. Since it is affected by a lot of factors (rate limits, server load, model depreciation etc). I had to figure out a model which was more consistent and implement corresponding error handling based on API response. 
 ---
 
 ## Comments about the course
@@ -132,7 +132,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 The course was incredibly engaging and had great learnings. One aspect where it could be improved is the communication part. Maybe one single group of students via discord or slack discussing challenges and solutions. Learning from each other's experiences. Receiving feedback etc. 
 
-Initially, I wasn't a fan of Lovelace but it grew on me and I get now why this course uses it. 
+Initially, I wasn't a fan of Lovelace but it grew on me and I get now why this course uses it. Still, I wish it had a better UI/UX.
 
 ---
 
